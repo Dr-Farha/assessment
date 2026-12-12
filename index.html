@@ -548,22 +548,74 @@
     }
 
     function buildWhatsAppReply(payload) {
-      const p = payload.personal, a = payload.anthropometric, se = payload.social_economic;
+      const p = payload.personal, a = payload.anthropometric, m = payload.medical, ms = payload.medications_supplements;
+      const dig = payload.digestive, dh = payload.dietary_history, r24 = payload.recall_24h, fp = payload.food_preferences;
+      const ls = payload.lifestyle, hy = payload.hydration, se = payload.social_economic, sp = payload.special_conditions, fc = payload.followup_compliance;
       const goalMap = { weight_loss: 'خسارة الوزن', weight_gain: 'زيادة الوزن', maintenance: 'تثبيت الوزن', muscle_gain: 'زيادة الكتلة العضلية', general_health: 'تحسين الصحة العامة', therapeutic: 'تغذية علاجية' };
       const budMap = { low: 'اقتصادية', medium: 'متوسطة', high: 'مرتفعة / مفتوحة' };
-      const code = encodeUtf8Base64(payload);
-      return [
-        `🌿 *ملخص استمارة التقييم — عيادة د. فرحة*`,
-        `• الاسم: ${p.full_name} (${p.gender === 'female' ? 'أنثى' : 'ذكر'} — ${p.age || '-'} سنة)`,
-        `• الهاتف: ${p.phone}`,
-        `• القياسات: الوزن ${a.current_weight_kg || '-'} كجم | الطول ${a.height_cm || '-'} سم | المستهدف ${a.target_weight_kg || '-'} كجم`,
-        `• الهدف: ${goalMap[payload.goal] || payload.goal}`,
-        `• الميزانية الغذائية: ${budMap[se.budget_tier] || 'متوسطة'}`,
-        payload.medical.conditions.length ? `• التاريخ المرضي: ${payload.medical.conditions.join(', ')}` : `• التاريخ المرضي: لا يوجد`,
-        payload.digestive.symptoms.length ? `• الأعراض: ${payload.digestive.symptoms.join('، ')}` : '',
+      const condArMap = {
+        type2_diabetes: 'السكري', insulin_resistance: 'مقاومة الأنسولين', pcos: 'تكيس المبايض',
+        hypothyroidism: 'الغدة الدرقية', hypertension: 'ارتفاع ضغط الدم', dyslipidemia: 'ارتفاع الكوليسترول',
+        ckd: 'أمراض الكلى', masld: 'الكبد الدهني', ibs: 'القولون العصبي', ibd: 'التهاب الأمعاء',
+        gerd: 'ارتجاع المريء', iron_deficiency_anemia: 'الأنيميا', heart_disease: 'أمراض القلب',
+        glp1_therapy: 'حقن التخسيس (GLP-1)',
+      };
+      const condText = (m.conditions || []).map(c => condArMap[c] || c).join('، ') || 'لا يوجد';
+      const labsStr = Object.entries((payload.labs && payload.labs.values) || {}).map(([k, v]) => `${k.toUpperCase()}=${v}`).join('، ');
+      const lines = [
+        `*استمارة التقييم الغذائي والصحي — عيادة د. فرحة*`,
         ``,
-        `#FARHA_CODE:${code}#`,
-      ].filter(Boolean).join('\n');
+        `*1) البيانات الشخصية:*`,
+        `- الاسم: ${p.full_name}`,
+        `- رقم الهاتف: ${p.phone}`,
+        p.birth_date ? `- تاريخ الميلاد: ${p.birth_date}` : '',
+        p.age ? `- السن: ${p.age}` : '',
+        `- النوع: ${p.gender === 'female' ? 'أنثى' : 'ذكر'}`,
+        p.occupation ? `- الوظيفة: ${p.occupation}${p.work_shifts ? ' (' + p.work_shifts + ')' : ''}` : '',
+        ``,
+        `*2) القياسات الجسمانية:*`,
+        a.current_weight_kg ? `- الوزن الحالي: ${a.current_weight_kg} كجم` : '',
+        a.height_cm ? `- الطول: ${a.height_cm} سم` : '',
+        a.target_weight_kg ? `- الوزن المستهدف: ${a.target_weight_kg} كجم` : '',
+        a.weight_changes ? `- تغيرات الوزن: ${a.weight_changes}` : '',
+        (a.waist_cm || a.hip_cm) ? `- محيط الخصر / الأرداف: ${a.waist_cm || '-'} / ${a.hip_cm || '-'} سم` : '',
+        ``,
+        `*3) الهدف والميزانية:*`,
+        `- الهدف: ${goalMap[payload.goal] || payload.goal}`,
+        `- الميزانية الغذائية: ${budMap[se.budget_tier] || 'متوسطة'}`,
+        ``,
+        `*4) التاريخ المرضي والأدوية:*`,
+        `- التاريخ المرضي: ${condText}`,
+        m.metabolic_details ? `- تفاصيل السكر/الحقن: ${m.metabolic_details}` : '',
+        m.surgeries ? `- عمليات جراحية: ${m.surgeries}` : '',
+        m.family_history ? `- التاريخ العائلي: ${m.family_history}` : '',
+        ms.medications_text ? `- الأدوية الحالية: ${ms.medications_text}` : '',
+        ms.supplements_text ? `- المكملات الحالية: ${ms.supplements_text}` : '',
+        labsStr ? `- نتائج التحاليل: ${labsStr}` : '',
+        ``,
+        `*5) الجهاز الهضمي والتغذية:*`,
+        `- أعراض هضمية: ${(dig.symptoms || []).length ? dig.symptoms.join('، ') : 'لا يوجد'}${dig.details ? ' — ' + dig.details : ''}`,
+        dh.meals_count ? `- عدد ومواعيد الوجبات: ${dh.meals_count}` : '',
+        dh.sweets ? `- الحلويات والأكل بالخارج: ${dh.sweets}` : '',
+        dh.difficulties ? `- الصعوبات: ${dh.difficulties}` : '',
+        r24.breakfast ? `- الإفطار: ${r24.breakfast}` : '',
+        r24.lunch ? `- الغداء: ${r24.lunch}` : '',
+        r24.dinner ? `- العشاء: ${r24.dinner}` : '',
+        r24.snacks ? `- السناكات: ${r24.snacks}` : '',
+        fp.proteins ? `- الأكلات المفضلة: ${fp.proteins}` : '',
+        fp.disliked ? `- الأكلات المرفوضة: ${fp.disliked}` : '',
+        fp.allergies ? `- الحساسية الغذائية: ${fp.allergies}` : '',
+        ``,
+        `*6) نمط الحياة والمتابعة:*`,
+        ls.sleep ? `- ساعات النوم: ${ls.sleep}` : '',
+        ls.exercise_detail ? `- الرياضة: ${ls.exercise_detail}` : '',
+        hy.water ? `- كمية المياه: ${hy.water}` : '',
+        hy.coffee ? `- القهوة والشاي: ${hy.coffee}` : '',
+        se.who_cooks ? `- من يجهز الطعام: ${se.who_cooks}` : '',
+        p.gender === 'female' ? `- الدورة الشهرية: ${sp.menstrual_notes || '-'} | الحمل: ${sp.pregnant ? 'نعم (حامل)' : 'لا'} | الرضاعة: ${sp.lactating ? 'نعم (مرضع)' : 'لا'}` : '',
+        `- مدى الاستعداد للالتزام: ${fc.readiness || 8}/10 | ميزان المطبخ: ${fc.can_weigh_food || '-'}`,
+      ];
+      return lines.filter(l => l !== '').join('\n');
     }
 
     function submitAssessment() {
