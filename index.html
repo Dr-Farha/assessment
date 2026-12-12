@@ -628,13 +628,12 @@
         return;
       }
 
-      // Build smart WhatsApp message with lossless #FARHA_CODE:...# import token
+      // Open clinic WhatsApp directly (01119874779 -> 201119874779) without asking to choose a contact
       lastWaMessage = buildWhatsAppReply(payload);
       const urlParams = new URLSearchParams(window.location.search);
-      const docWa = (urlParams.get('wa') || '').replace(/\D/g, '');
-      lastWaUrl = docWa
-        ? `https://wa.me/${docWa}?text=${encodeURIComponent(lastWaMessage)}`
-        : `https://wa.me/?text=${encodeURIComponent(lastWaMessage)}`;
+      const DEFAULT_CLINIC_WA = '201119874779';
+      const docWa = (urlParams.get('wa') || DEFAULT_CLINIC_WA).replace(/\D/g, '');
+      lastWaUrl = `https://wa.me/${docWa}?text=${encodeURIComponent(lastWaMessage)}`;
 
       // Also save locally if opened directly inside the local server (/assessment)
       if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
