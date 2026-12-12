@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استمارة التقييم الغذائي والصحي — عيادة د. فرحة</title>
+  <link rel="icon" type="image/png" href="./farha_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #0F766E;
+      --brand-light: #14B8A6;
+      --brand-soft: #F0FDFA;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --danger: #DC2626;
+      --success: #059669;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px 12px 48px; }
+    .container { max-width: 720px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #0F766E 0%, #0D9488 65%, #14B8A6 100%);
+      color: #fff; border-radius: 20px; padding: 20px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: 0 12px 30px rgba(15,118,110,0.22); margin-bottom: 16px;
+    }
+    .hero img {
+      width: 66px; height: 66px; object-fit: contain; background: #fff;
+      border-radius: 16px; padding: 6px; flex-shrink: 0;
+    }
+    .progress-wrap { background: #fff; border-radius: 14px; padding: 12px 16px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .progress-bar-bg { height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #0F766E, #14B8A6); width: 20%; transition: width .3s ease; border-radius: 999px; }
+    .step-card { background: var(--card); border-radius: 18px; padding: 20px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(15,23,42,0.05); margin-bottom: 14px; }
+    .sec-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 16px; font-weight: 800; color: var(--brand); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .sec-num { background: var(--brand-soft); color: var(--brand); border: 1px solid #99F6E4; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .full { grid-column: 1 / -1; }
+    label.field-lbl { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #334155; }
+    input[type="text"], input[type="number"], input[type="date"], input[type="tel"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 13.5px; background: #fff; color: var(--text); outline: none; transition: border-color .2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--brand-light); box-shadow: 0 0 0 3px rgba(20,184,166,0.14); }
+
+    /* Clean stacked Click-to-Select option rows */
+    .choice-list { display: flex; flex-direction: column; gap: 8px; }
+    .choice-list.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .choice-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      border: 1.5px solid var(--border); border-radius: 12px; background: #F8FAFC;
+      font-size: 13.5px; font-weight: 700; cursor: pointer; user-select: none;
+      transition: all .15s ease; margin: 0;
+    }
+    .choice-row:hover { border-color: #99F6E4; background: #F0FDFA; }
+    .choice-row input { width: 18px; height: 18px; margin: 0; accent-color: var(--brand); flex-shrink: 0; cursor: pointer; }
+    .choice-row:has(input:checked) { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); box-shadow: 0 2px 8px rgba(15,118,110,0.1); }
+
+    .cond-box {
+      background: #F0FDFA; border: 1px solid #99F6E4; border-right: 4px solid var(--brand);
+      border-radius: 12px; padding: 12px 14px; margin-top: 12px;
+    }
+    .hidden { display: none !important; }
+    .nav-bar { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
+    button {
+      padding: 12px 22px; border-radius: 12px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; transition: transform .15s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, #0F766E, #0D9488); color: #fff; box-shadow: 0 6px 16px rgba(15,118,110,0.22); }
+    .btn-wa { background: linear-gradient(135deg, #16A34A, #15803D); color: #fff; box-shadow: 0 8px 20px rgba(22,163,74,0.28); }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+    .consent-box {
+      background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: 14px; padding: 14px 16px; margin-top: 14px;
+    }
+    .consent-box label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; margin: 0; color: #78350F; font-size: 13px; line-height: 1.7; font-weight: 700; }
+    .consent-box input { width: 19px; height: 19px; margin-top: 4px; flex-shrink: 0; accent-color: var(--brand); }
+    .success-box { text-align: center; background: #fff; border-radius: 20px; padding: 30px 22px; border: 1px solid #99F6E4; box-shadow: 0 12px 32px rgba(15,118,110,0.1); }
+    .err-msg { background: #FEF2F2; color: var(--danger); border: 1px solid #FECACA; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 700; margin-top: 10px; }
+    @media (max-width: 640px) {
+      .grid, .grid-3, .choice-list.two-col { grid-template-columns: 1fr; }
+      .hero { flex-direction: column-reverse; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div>
+        <div style="font-size:12.5px; opacity:.9; margin-bottom:4px;">عيادة د. فرحة للتغذية العلاجية</div>
+        <h1 style="margin:0 0 6px; font-size:21px; font-weight:800;">استمارة التقييم الغذائي والصحي</h1>
+        <div style="font-size:13px; opacity:.92;">اضغط/ي على اختياراتك بكل سهولة، وفي النهاية تُرسل الإجابات مباشرة لواتساب الدكتورة بضغطة واحدة.</div>
+      </div>
+      <img src="./farha_logo.png" alt="عيادة د. فرحة" onerror="this.src='/static/farha_logo.png'" />
+    </div>
+
+    <div id="wizardContainer">
+      <div class="progress-wrap">
+        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+          <span id="stepLabel">المرحلة 1 من 5 — البيانات الشخصية والقياسات والأهداف</span>
+          <span id="stepPct" style="color:var(--brand);">20%</span>
+        </div>
+        <div class="progress-bar-bg"><div id="progressFill" class="progress-bar-fill"></div></div>
+      </div>
+
+      <!-- STEP 1: Sections 1, 2, 3 -->
+      <div class="wizard-step" data-step="1">
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">1</span>البيانات الشخصية</h2>
+          <div class="grid">
+            <div><label class="field-lbl">الاسم الكامل *</label><input id="pName" type="text" placeholder="مثال: سارة محمود" /></div>
+            <div><label class="field-lbl">رقم الهاتف / الواتساب *</label><input id="pPhone" type="tel" placeholder="مثال: 01012345678" /></div>
+            <div><label class="field-lbl">تاريخ الميلاد</label><input id="pBirth" type="date" onchange="autoCalcAge()" /></div>
+            <div><label class="field-lbl">السن (سنة) *</label><input id="pAge" type="number" min="2" max="110" placeholder="مثال: 29" /></div>
+            <div class="full">
+              <label class="field-lbl">النوع *</label>
+              <div class="choice-list two-col">
+                <label class="choice-row"><input type="radio" name="pGender" value="female" checked onchange="toggleConditionalSections()" />أنثى</label>
+                <label class="choice-row"><input type="radio" name="pGender" value="male" onchange="toggleConditionalSections()" />ذكر</label>
+              </div>
+            </div>
+            <div><label class="field-lbl">الوظيفة</label><input id="pOcc" type="text" placeholder="مثال: مهندسة / طالبة / ربة منزل" /></div>
+            <div><label class="field-lbl">مواعيد العمل والورديات</label><input id="pShifts" type="text" placeholder="مثال: 9 ص – 5 م / شيفتات" /></div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">2</span>القياسات الجسمانية</h2>
+          <div class="grid">
+            <div><label class="field-lbl">الوزن الحالي (كجم) *</label><input id="aWeight" type="number" step="0.1" placeholder="مثال: 82" /></div>
+            <div><label class="field-lbl">الطول (سم) *</label><input id="aHeight" type="number" step="0.1" placeholder="مثال: 164" /></div>
+            <div><label class="field-lbl">الوزن المستهدف (كجم)</label><input id="aTarget" type="number" step="0.1" placeholder="مثال: 68" /></div>
+            <div><label class="field-lbl">الوزن السابق وتغيراته</label><input id="aChanges" type="text" placeholder="مثال: زيادة 5 كجم آخر سنة" /></div>
+            <div><label class="field-lbl">محيط الخصر (سم - اختياري)</label><input id="aWaist" type="number" step="0.1" /></div>
+            <div><label class="field-lbl">محيط الأرداف (سم - اختياري)</label><input id="aHip" type="number" step="0.1" /></div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">3</span>الهدف الغذائي *</h2>
+          <div class="choice-list two-col">
+            <label class="choice-row"><input type="radio" name="gGoal" value="weight_loss" checked />خسارة الوزن</label>
+            <label class="choice-row"><input type="radio" name="gGoal" value="weight_gain" />زيادة الوزن</label>
+            <label class="choice-row"><input type="radio" name="gGoal" value="maintenance" />تثبيت الوزن</label>
+            <label class="choice-row"><input type="radio" name="gGoal" value="muscle_gain" />زيادة الكتلة العضلية</label>
+            <label class="choice-row"><input type="radio" name="gGoal" value="general_health" />تحسين الصحة العامة</label>
+            <label class="choice-row"><input type="radio" name="gGoal" value="therapeutic" />تغذية علاجية لمرض معين</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Sections 4, 5, 6 -->
+      <div class="wizard-step hidden" data-step="2">
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">4</span>التاريخ المرضي (اضغط على كل ما ينطبق)</h2>
+          <div class="choice-list two-col" id="medChips">
+            <label class="choice-row"><input type="checkbox" value="type2_diabetes" onchange="toggleConditionalSections()" />السكري (Diabetes)</label>
+            <label class="choice-row"><input type="checkbox" value="insulin_resistance" onchange="toggleConditionalSections()" />مقاومة الأنسولين</label>
+            <label class="choice-row"><input type="checkbox" value="pcos" onchange="toggleConditionalSections()" />تكيس المبايض (PCOS)</label>
+            <label class="choice-row"><input type="checkbox" value="hypothyroidism" />اضطرابات الغدة الدرقية</label>
+            <label class="choice-row"><input type="checkbox" value="hypertension" />ارتفاع ضغط الدم</label>
+            <label class="choice-row"><input type="checkbox" value="dyslipidemia" />ارتفاع الكوليسترول والدهون</label>
+            <label class="choice-row"><input type="checkbox" value="ckd" />أمراض الكلى</label>
+            <label class="choice-row"><input type="checkbox" value="masld" />الكبد الدهني / أمراض الكبد</label>
+            <label class="choice-row"><input type="checkbox" value="ibs" />القولون العصبي (IBS)</label>
+            <label class="choice-row"><input type="checkbox" value="ibd" />التهاب الأمعاء (IBD)</label>
+            <label class="choice-row"><input type="checkbox" value="gerd" />ارتجاع المريء (GERD)</label>
+            <label class="choice-row"><input type="checkbox" value="iron_deficiency_anemia" />الأنيميا (فقر الدم)</label>
+            <label class="choice-row"><input type="checkbox" value="heart_disease" />أمراض القلب</label>
+            <label class="choice-row"><input type="checkbox" value="glp1_therapy" onchange="toggleConditionalSections()" />حقن التخسيس (أوزمبيك/مونجارو/سكسيندا)</label>
+          </div>
+          <div id="condMetabolicBox" class="cond-box hidden">
+            <label class="field-lbl">تفاصيل إضافية (اسم الحقنة/الدواء والجرعة أو نوبات هبوط السكر):</label>
+            <input id="mMetabolicDetail" type="text" placeholder="مثال: Mounjaro 5mg أسبوعياً..." />
+          </div>
+          <div class="grid" style="margin-top:12px;">
+            <div><label class="field-lbl">عمليات جراحية سابقة</label><input id="mSurgeries" type="text" placeholder="اختياري" /></div>
+            <div><label class="field-lbl">التاريخ العائلي / الأمراض الوراثية</label><input id="mFamily" type="text" placeholder="اختياري" /></div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">5</span>الأدوية والمكملات الحالية</h2>
+          <div class="grid">
+            <div class="full"><label class="field-lbl">الأدوية الحالية والجرعات ومواعيدها</label><textarea id="medsText" rows="2" placeholder="مثال: إلتروكسين 50 صباحاً، جلوكوفاج 500..."></textarea></div>
+            <div class="full"><label class="field-lbl">المكملات والفيتامينات الحالية (أو أي حساسية دوائية)</label><input id="suppsText" type="text" placeholder="مثال: فيتامين د، أوميجا 3..." /></div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">6</span>التحاليل الطبية</h2>
+          <label class="field-lbl">هل لديك تحاليل طبية حديثة؟</label>
+          <div class="choice-list two-col">
+            <label class="choice-row"><input type="radio" name="hasLabs" value="no" checked onchange="toggleConditionalSections()" />لا توجد تحاليل حالياً</label>
+            <label class="choice-row"><input type="radio" name="hasLabs" value="yes" onchange="toggleConditionalSections()" />نعم، لديّ نتائج تحاليل</label>
+          </div>
+          <div id="condLabsBox" class="cond-box hidden">
+            <div style="font-size:12.5px; color:#0F766E; font-weight:700; margin-bottom:10px;">أدخلي المتاح من الأرقام (ويمكنك إرسال صور التحاليل مباشرة في محادثة واتساب):</div>
+            <div class="grid-3">
+              <div><label class="field-lbl">Hb</label><input id="lab_hb" type="number" step="0.1" /></div>
+              <div><label class="field-lbl">Ferritin</label><input id="lab_ferritin" type="number" step="0.1" /></div>
+              <div><label class="field-lbl">Vitamin D</label><input id="lab_vitamin_d" type="number" step="0.1" /></div>
+              <div><label class="field-lbl">Vitamin B12</label><input id="lab_vitamin_b12" type="number" step="0.1" /></div>
+              <div><label class="field-lbl">FBG (صائم)</label><input id="lab_fbg" type="number" step="0.1" /></div>
+              <div><label class="field-lbl">HbA1c</label><input id="lab_hba1c" type="number" step="0.1" /></div>
+              <div><label class="field-lbl">LDL</label><input id="lab_ldl" type="number" step="0.1" /></div>
+              <div><label class="field-lbl">Triglycerides</label><input id="lab_triglycerides" type="number" step="0.1" /></div>
+              <div><label class="field-lbl">TSH</label><input id="lab_tsh" type="number" step="0.01" /></div>
+              <div><label class="field-lbl">eGFR</label><input id="lab_egfr" type="number" step="0.1" /></div>
+              <div><label class="field-lbl">Uric Acid</label><input id="lab_uric_acid" type="number" step="0.1" /></div>
+              <div><label class="field-lbl">Iron</label><input id="lab_iron" type="number" step="0.1" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Sections 7, 8, 9 -->
+      <div class="wizard-step hidden" data-step="3">
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">7</span>هل تعاني من أعراض هضمية أو متكررة؟</h2>
+          <div class="choice-list two-col" id="digChips">
+            <label class="choice-row"><input type="checkbox" value="إمساك" onchange="toggleConditionalSections()" />إمساك</label>
+            <label class="choice-row"><input type="checkbox" value="إسهال" onchange="toggleConditionalSections()" />إسهال</label>
+            <label class="choice-row"><input type="checkbox" value="انتفاخ" onchange="toggleConditionalSections()" />انتفاخ وغازات</label>
+            <label class="choice-row"><input type="checkbox" value="حموضة" onchange="toggleConditionalSections()" />حموضة / ارتجاع</label>
+            <label class="choice-row"><input type="checkbox" value="غثيان" onchange="toggleConditionalSections()" />غثيان</label>
+            <label class="choice-row"><input type="checkbox" value="دوخة" onchange="toggleConditionalSections()" />دوخة</label>
+            <label class="choice-row"><input type="checkbox" value="إرهاق" onchange="toggleConditionalSections()" />إرهاق</label>
+            <label class="choice-row"><input type="checkbox" value="فقدان شهية" onchange="toggleConditionalSections()" />فقدان شهية</label>
+            <label class="choice-row"><input type="checkbox" value="نوبات أكل بشراهة" onchange="toggleConditionalSections()" />نوبات أكل بشراهة</label>
+            <label class="choice-row"><input type="checkbox" value="لا أعاني من أعراض" onchange="clearDigIfNone(this)" />لا أعاني من أعراض</label>
+          </div>
+          <div id="condDigBox" class="cond-box hidden">
+            <label class="field-lbl">ما الأطعمة أو الأوقات التي تزيد فيها هذه الأعراض؟</label>
+            <input id="digDetails" type="text" placeholder="مثال: البقوليات، الألبان، الأكل متأخراً..." />
+          </div>
+        </div>
+
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">8</span>التاريخ الغذائي</h2>
+          <div class="grid">
+            <div><label class="field-lbl">عدد ومواعيد الوجبات اليومية</label><input id="dhMeals" type="text" placeholder="مثال: وجبتان + سناك" /></div>
+            <div><label class="field-lbl">الحلويات والأكل خارج المنزل</label><input id="dhSweets" type="text" placeholder="مثال: مرتين أسبوعياً" /></div>
+            <div class="full"><label class="field-lbl">الحميات السابقة وأكبر الصعوبات</label><input id="dhDifficulties" type="text" placeholder="مثال: الجوع الليلي / ضيق الوقت" /></div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">9</span>استرجاع آخر 24 ساعة</h2>
+          <div class="grid">
+            <div><label class="field-lbl">الإفطار</label><textarea id="r24Breakfast" rows="2" placeholder="الوقت والصنف والكمية..."></textarea></div>
+            <div><label class="field-lbl">الغداء</label><textarea id="r24Lunch" rows="2" placeholder="الوقت والصنف والكمية..."></textarea></div>
+            <div><label class="field-lbl">العشاء</label><textarea id="r24Dinner" rows="2" placeholder="الوقت والصنف والكمية..."></textarea></div>
+            <div><label class="field-lbl">السناكات والمشروبات</label><textarea id="r24Snacks" rows="2" placeholder="شاي، قهوة بسكر، فاكهة..."></textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Sections 10, 11, 12 -->
+      <div class="wizard-step hidden" data-step="4">
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">10</span>تفضيلات الطعام والحساسية</h2>
+          <div class="grid">
+            <div><label class="field-lbl">الأكلات والبروتينات المفضلة</label><input id="fpPro" type="text" placeholder="مثال: فراخ، سمك، بيض، جبنة قريش، فول" /></div>
+            <div><label class="field-lbl">الأكلات غير المرغوبة (مرفوضة تماماً)</label><input id="fpDisliked" type="text" placeholder="مثال: كبدة، سمك، لبن..." /></div>
+            <div><label class="field-lbl">الحساسية الغذائية المؤكدة</label><input id="fpAllergies" type="text" placeholder="مثال: جلوتين، ألبان، لا يوجد" /></div>
+            <div><label class="field-lbl">أنظمة تفضلينها أو لا ترغبين فيها</label><input id="fpDiets" type="text" placeholder="مثال: أفضل المتوازن" /></div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">11</span>نمط الحياة والنشاط البدني</h2>
+          <div class="grid">
+            <div><label class="field-lbl">ساعات ومواعيد النوم يومياً</label><input id="lsSleep" type="text" placeholder="مثال: 7 ساعات يومياً" /></div>
+            <div><label class="field-lbl">متوسط الحركة اليومية</label><input id="lsActivity" type="text" placeholder="مثال: مشي خفيف / حركة متوسطة" /></div>
+          </div>
+          <label class="field-lbl" style="margin-top:10px;">هل تمارس تمارين رياضية حالياً؟</label>
+          <div class="choice-list two-col">
+            <label class="choice-row"><input type="radio" name="lsExercise" value="لا أمارس رياضة حالياً" checked onchange="toggleConditionalSections()" />لا أمارس رياضة حالياً</label>
+            <label class="choice-row"><input type="radio" name="lsExercise" value="مشي / حركة خفيفة" onchange="toggleConditionalSections()" />مشي / حركة خفيفة</label>
+            <label class="choice-row"><input type="radio" name="lsExercise" value="جيم / تمارين مقاومة" onchange="toggleConditionalSections()" />جيم / تمارين مقاومة</label>
+            <label class="choice-row"><input type="radio" name="lsExercise" value="رياضة منتظمة" onchange="toggleConditionalSections()" />رياضة منتظمة</label>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">12</span>السوائل والترطيب</h2>
+          <div class="grid">
+            <div><label class="field-lbl">كمية المياه اليومية</label><input id="hyWater" type="text" placeholder="مثال: لتر ونصف / 6 أكواب" /></div>
+            <div><label class="field-lbl">القهوة والشاي وإضافة السكر</label><input id="hyCoffee" type="text" placeholder="مثال: كوبان شاي بملعقة سكر" /></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5: Sections 13, 14, 15 + Consent -->
+      <div class="wizard-step hidden" data-step="5">
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">13</span>الحالة الاجتماعية والميزانية الغذائية</h2>
+          <label class="field-lbl">الميزانية المتاحة للطعام *</label>
+          <div class="choice-list" style="margin-bottom:12px;">
+            <label class="choice-row"><input type="radio" name="seBudget" value="low" />اقتصادية (الاعتماد على أكلات البيت الاقتصادية بدون مكسرات أو أفوكادو)</label>
+            <label class="choice-row"><input type="radio" name="seBudget" value="medium" checked />متوسطة (متوازنة ومناسبة لميزانية البيت اليومية)</label>
+            <label class="choice-row"><input type="radio" name="seBudget" value="high" />مرتفعة / مفتوحة (شاملة جميع الأصناف)</label>
+          </div>
+          <div class="grid">
+            <div><label class="field-lbl">من يقوم بإعداد الطعام؟</label><input id="seCook" type="text" placeholder="أنا بنفسي / والدتي..." /></div>
+            <div><label class="field-lbl">أدوات الطهي المتاحة</label><input id="seTools" type="text" placeholder="فرن، إيرفراير، شواية..." /></div>
+          </div>
+        </div>
+
+        <div id="sec14FemaleBox" class="step-card">
+          <h2 class="sec-title"><span class="sec-num">14</span>أسئلة خاصة بالسيدات</h2>
+          <label class="field-lbl">هل الدورة الشهرية منتظمة؟</label>
+          <div class="choice-list" style="margin-bottom:12px;">
+            <label class="choice-row"><input type="radio" name="spPeriod" value="منتظمة" checked />منتظمة</label>
+            <label class="choice-row"><input type="radio" name="spPeriod" value="غير منتظمة" />غير منتظمة</label>
+            <label class="choice-row"><input type="radio" name="spPeriod" value="منقطعة" />منقطعة</label>
+          </div>
+          <div class="grid">
+            <div>
+              <label class="field-lbl">هل يوجد حمل حالياً؟</label>
+              <div class="choice-list">
+                <label class="choice-row"><input type="radio" name="spPreg" value="no" checked onchange="toggleConditionalSections()" />لا</label>
+                <label class="choice-row"><input type="radio" name="spPreg" value="yes" onchange="toggleConditionalSections()" />نعم (حامل)</label>
+              </div>
+            </div>
+            <div>
+              <label class="field-lbl">هل توجد رضاعة طبيعية؟</label>
+              <div class="choice-list">
+                <label class="choice-row"><input type="radio" name="spLact" value="no" checked />لا</label>
+                <label class="choice-row"><input type="radio" name="spLact" value="yes" />نعم (مرضع)</label>
+              </div>
+            </div>
+          </div>
+          <div id="condPregMonthBox" class="cond-box hidden">
+            <label class="field-lbl">في أي شهر من الحمل حالياً؟</label>
+            <input id="spPregDetail" type="text" placeholder="مثال: الشهر الخامس" />
+          </div>
+        </div>
+
+        <div class="step-card">
+          <h2 class="sec-title"><span class="sec-num">15</span>المتابعة والالتزام والموافقة</h2>
+          <div class="grid" style="margin-bottom:10px;">
+            <div><label class="field-lbl">مدى الاستعداد للالتزام (من 1 إلى 10)</label><input id="fcReady" type="number" min="1" max="10" value="8" /></div>
+            <div><label class="field-lbl">توقعاتك من المتابعة</label><input id="fcExpect" type="text" placeholder="مثال: نزول صحي بدون حرمان" /></div>
+          </div>
+          <label class="field-lbl">إمكانية وزن الطعام:</label>
+          <div class="choice-list two-col">
+            <label class="choice-row"><input type="radio" name="fcScale" value="نعم متوفر ميزان مطبخ" checked />نعم، متوفر ميزان مطبخ</label>
+            <label class="choice-row"><input type="radio" name="fcScale" value="أفضل المقاييس المنزلية" />أفضل المقاييس المنزلية (كوب / ملعقة)</label>
+          </div>
+
+          <div class="consent-box">
+            <label>
+              <input id="chkConsent" type="checkbox" checked />
+              <span>أوافق بشكل واضح على جمع واستخدام وحفظ بياناتي الصحية والغذائية بشكل آمن وسري تماماً، بغرض التقييم الغذائي وإعداد ومتابعة برنامجي مع د. فرحة.</span>
+            </label>
+          </div>
+          <div id="formErr" class="err-msg hidden"></div>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <button id="btnPrev" type="button" class="btn-outline hidden" onclick="changeStep(-1)">السابق</button>
+        <div style="flex:1;"></div>
+        <button id="btnNext" type="button" class="btn-primary" onclick="changeStep(1)">التالي ←</button>
+        <button id="btnSubmit" type="button" class="btn-wa hidden" onclick="submitAssessment()">إرسال إجاباتي للدكتورة عبر واتساب ✓</button>
+      </div>
+    </div>
+
+    <div id="successView" class="success-box hidden">
+      <div style="width:64px; height:64px; border-radius:50%; background:#D1FAE5; color:#059669; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; font-size:30px; font-weight:800;">✓</div>
+      <h2 style="margin:0 0 8px; color:var(--brand);">تم تجهيز إجاباتك بنجاح!</h2>
+      <p style="color:#334155; font-size:14px; line-height:1.8; margin:0 auto 16px;">اضغطي على الزر الأخضر لإرسال الإجابات مباشرة في محادثة واتساب د. فرحة (لو لم يفتح واتساب تلقائياً):</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button id="btnOpenWaAgain" type="button" class="btn-wa">فتح واتساب وإرسال الإجابات الآن</button>
+        <button id="btnCopyFinal" type="button" class="btn-outline" onclick="copyFinalMessage()">نسخ رسالة الإجابات</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 5;
+    let lastWaUrl = '';
+    let lastWaMessage = '';
+
+    const stepTitles = [
+      'المرحلة 1 من 5 — البيانات الشخصية والقياسات والأهداف',
+      'المرحلة 2 من 5 — التاريخ المرضي والأدوية والتحاليل',
+      'المرحلة 3 من 5 — الأعراض الهضمية والتاريخ الغذائي و24 ساعة',
+      'المرحلة 4 من 5 — تفضيلات الطعام ونمط الحياة والسوائل',
+      'المرحلة 5 من 5 — الميزانية والحالات الخاصة والإرسال لواتساب',
+    ];
+
+    function radioVal(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : '';
+    }
+
+    function autoCalcAge() {
+      const val = document.getElementById('pBirth').value;
+      if (!val) return;
+      const b = new Date(val), today = new Date();
+      let age = today.getFullYear() - b.getFullYear();
+      if (today.getMonth() < b.getMonth() || (today.getMonth() === b.getMonth() && today.getDate() < b.getDate())) age--;
+      if (age >= 1 && age <= 110) document.getElementById('pAge').value = age;
+    }
+
+    function clearDigIfNone(cb) {
+      if (cb.checked) {
+        document.querySelectorAll('#digChips input[type="checkbox"]').forEach(el => { if (el !== cb) el.checked = false; });
+      }
+      toggleConditionalSections();
+    }
+
+    function toggleConditionalSections() {
+      const isFemale = radioVal('pGender') === 'female';
+      document.getElementById('sec14FemaleBox').classList.toggle('hidden', !isFemale);
+      document.getElementById('condPregMonthBox').classList.toggle('hidden', radioVal('spPreg') !== 'yes');
+
+      const medsChecked = [...document.querySelectorAll('#medChips input:checked')].map(i => i.value);
+      document.getElementById('condMetabolicBox').classList.toggle('hidden', !medsChecked.some(v => ['type2_diabetes', 'insulin_resistance', 'pcos', 'glp1_therapy'].includes(v)));
+      document.getElementById('condLabsBox').classList.toggle('hidden', radioVal('hasLabs') !== 'yes');
+
+      const digChecked = [...document.querySelectorAll('#digChips input:checked')].map(i => i.value).filter(v => v !== 'لا أعاني من أعراض');
+      document.getElementById('condDigBox').classList.toggle('hidden', digChecked.length === 0);
+    }
+
+    function changeStep(delta) {
+      if (delta > 0 && currentStep === 1) {
+        if (!document.getElementById('pName').value.trim() || !document.getElementById('pPhone').value.trim()) {
+          alert('يرجى كتابة الاسم الكامل ورقم الهاتف أولاً.');
+          return;
+        }
+      }
+      currentStep = Math.max(1, Math.min(totalSteps, currentStep + delta));
+      document.querySelectorAll('.wizard-step').forEach(el => el.classList.toggle('hidden', Number(el.dataset.step) !== currentStep));
+      document.getElementById('btnPrev').classList.toggle('hidden', currentStep === 1);
+      document.getElementById('btnNext').classList.toggle('hidden', currentStep === totalSteps);
+      document.getElementById('btnSubmit').classList.toggle('hidden', currentStep !== totalSteps);
+      document.getElementById('stepLabel').textContent = stepTitles[currentStep - 1];
+      const pct = Math.round((currentStep / totalSteps) * 100);
+      document.getElementById('stepPct').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function encodeUtf8Base64(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    function collectPayload() {
+      const medConds = [...document.querySelectorAll('#medChips input:checked')].map(i => i.value);
+      const digSymptoms = [...document.querySelectorAll('#digChips input:checked')].map(i => i.value).filter(v => v !== 'لا أعاني من أعراض');
+      const labKeys = ['hb', 'ferritin', 'iron', 'vitamin_d', 'vitamin_b12', 'fbg', 'hba1c', 'ldl', 'triglycerides', 'tsh', 'egfr', 'uric_acid'];
+      const labVals = {};
+      labKeys.forEach(k => {
+        const v = document.getElementById('lab_' + k)?.value;
+        if (v !== undefined && v !== '') labVals[k] = Number(v);
+      });
+      const isFemale = radioVal('pGender') === 'female';
+      return {
+        consent_accepted: document.getElementById('chkConsent').checked,
+        personal: {
+          full_name: document.getElementById('pName').value.trim(),
+          phone: document.getElementById('pPhone').value.trim(),
+          birth_date: document.getElementById('pBirth').value || null,
+          age: document.getElementById('pAge').value || null,
+          gender: radioVal('pGender'),
+          occupation: document.getElementById('pOcc').value.trim(),
+          work_shifts: document.getElementById('pShifts').value.trim(),
+        },
+        anthropometric: {
+          current_weight_kg: document.getElementById('aWeight').value || null,
+          height_cm: document.getElementById('aHeight').value || null,
+          target_weight_kg: document.getElementById('aTarget').value || null,
+          weight_changes: document.getElementById('aChanges').value.trim(),
+          waist_cm: document.getElementById('aWaist').value || null,
+          hip_cm: document.getElementById('aHip').value || null,
+        },
+        goal: radioVal('gGoal'),
+        medical: {
+          conditions: medConds,
+          glp1_therapy: medConds.includes('glp1_therapy'),
+          metabolic_details: document.getElementById('mMetabolicDetail').value.trim(),
+          surgeries: document.getElementById('mSurgeries').value.trim(),
+          family_history: document.getElementById('mFamily').value.trim(),
+        },
+        medications_supplements: {
+          medications_text: document.getElementById('medsText').value.trim(),
+          supplements_text: document.getElementById('suppsText').value.trim(),
+        },
+        labs: { has_labs: radioVal('hasLabs') === 'yes', values: labVals, attachments: [] },
+        digestive: { symptoms: digSymptoms, details: document.getElementById('digDetails').value.trim() },
+        dietary_history: {
+          meals_count: document.getElementById('dhMeals').value.trim(),
+          sweets: document.getElementById('dhSweets').value.trim(),
+          difficulties: document.getElementById('dhDifficulties').value.trim(),
+        },
+        recall_24h: {
+          breakfast: document.getElementById('r24Breakfast').value.trim(),
+          lunch: document.getElementById('r24Lunch').value.trim(),
+          dinner: document.getElementById('r24Dinner').value.trim(),
+          snacks: document.getElementById('r24Snacks').value.trim(),
+        },
+        food_preferences: {
+          proteins: document.getElementById('fpPro').value.trim(),
+          disliked: document.getElementById('fpDisliked').value.trim(),
+          allergies: document.getElementById('fpAllergies').value.trim(),
+          diet_preferences: document.getElementById('fpDiets').value.trim(),
+        },
+        lifestyle: {
+          sleep: document.getElementById('lsSleep').value.trim(),
+          exercise_detail: radioVal('lsExercise'),
+          daily_activity: document.getElementById('lsActivity').value.trim(),
+        },
+        hydration: {
+          water: document.getElementById('hyWater').value.trim(),
+          coffee: document.getElementById('hyCoffee').value.trim(),
+        },
+        social_economic: {
+          budget_tier: radioVal('seBudget'),
+          who_cooks: document.getElementById('seCook').value.trim(),
+          cooking_tools: document.getElementById('seTools').value.trim(),
+        },
+        special_conditions: isFemale ? {
+          pregnant: radioVal('spPreg') === 'yes',
+          pregnancy_detail: document.getElementById('spPregDetail').value.trim(),
+          lactating: radioVal('spLact') === 'yes',
+          menstrual_notes: radioVal('spPeriod'),
+        } : {},
+        followup_compliance: {
+          readiness: document.getElementById('fcReady').value,
+          can_weigh_food: radioVal('fcScale'),
+          expectations: document.getElementById('fcExpect').value.trim(),
+        },
+      };
+    }
+
+    function buildWhatsAppReply(payload) {
+      const p = payload.personal, a = payload.anthropometric, se = payload.social_economic;
+      const goalMap = { weight_loss: 'خسارة الوزن', weight_gain: 'زيادة الوزن', maintenance: 'تثبيت الوزن', muscle_gain: 'زيادة الكتلة العضلية', general_health: 'تحسين الصحة العامة', therapeutic: 'تغذية علاجية' };
+      const budMap = { low: 'اقتصادية', medium: 'متوسطة', high: 'مرتفعة / مفتوحة' };
+      const code = encodeUtf8Base64(payload);
+      return [
+        `🌿 *ملخص استمارة التقييم — عيادة د. فرحة*`,
+        `• الاسم: ${p.full_name} (${p.gender === 'female' ? 'أنثى' : 'ذكر'} — ${p.age || '-'} سنة)`,
+        `• الهاتف: ${p.phone}`,
+        `• القياسات: الوزن ${a.current_weight_kg || '-'} كجم | الطول ${a.height_cm || '-'} سم | المستهدف ${a.target_weight_kg || '-'} كجم`,
+        `• الهدف: ${goalMap[payload.goal] || payload.goal}`,
+        `• الميزانية الغذائية: ${budMap[se.budget_tier] || 'متوسطة'}`,
+        payload.medical.conditions.length ? `• التاريخ المرضي: ${payload.medical.conditions.join(', ')}` : `• التاريخ المرضي: لا يوجد`,
+        payload.digestive.symptoms.length ? `• الأعراض: ${payload.digestive.symptoms.join('، ')}` : '',
+        ``,
+        `#FARHA_CODE:${code}#`,
+      ].filter(Boolean).join('\n');
+    }
+
+    function submitAssessment() {
+      const errEl = document.getElementById('formErr');
+      errEl.classList.add('hidden');
+      const payload = collectPayload();
+      if (!payload.consent_accepted) {
+        errEl.textContent = 'يرجى تأكيد الموافقة على حفظ البيانات الصحية قبل الإرسال.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      // Build smart WhatsApp message with lossless #FARHA_CODE:...# import token
+      lastWaMessage = buildWhatsAppReply(payload);
+      const urlParams = new URLSearchParams(window.location.search);
+      const docWa = (urlParams.get('wa') || '').replace(/\D/g, '');
+      lastWaUrl = docWa
+        ? `https://wa.me/${docWa}?text=${encodeURIComponent(lastWaMessage)}`
+        : `https://wa.me/?text=${encodeURIComponent(lastWaMessage)}`;
+
+      // Also save locally if opened directly inside the local server (/assessment)
+      if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+        fetch('/api/public/assessment', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+        }).catch(() => {});
+      }
+
+      document.getElementById('wizardContainer').classList.add('hidden');
+      document.getElementById('successView').classList.remove('hidden');
+      document.getElementById('btnOpenWaAgain').onclick = () => window.open(lastWaUrl, '_blank');
+      window.open(lastWaUrl, '_blank');
+    }
+
+    function copyFinalMessage() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastWaMessage).then(() => alert('تم نسخ رسالة الإجابات! الصقيها الآن في محادثة واتساب د. فرحة.'));
+      }
+    }
+
+    toggleConditionalSections();
+  </script>
+</body>
+</html>
