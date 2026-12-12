@@ -115,7 +115,7 @@
           <div class="grid">
             <div><label class="field-lbl">الاسم الكامل *</label><input id="pName" type="text" placeholder="مثال: سارة محمود" /></div>
             <div><label class="field-lbl">رقم الهاتف / الواتساب *</label><input id="pPhone" type="tel" placeholder="مثال: 01012345678" /></div>
-            <div><label class="field-lbl">تاريخ الميلاد</label><input id="pBirth" type="date" onchange="autoCalcAge()" /></div>
+            <div><label class="field-lbl">تاريخ الميلاد (اختر من التقويم)</label><input id="pBirth" type="date" min="1930-01-01" max="2026-12-31" style="cursor:pointer;" onclick="try{this.showPicker()}catch(_){}" onchange="autoCalcAge()" /></div>
             <div><label class="field-lbl">السن (سنة) *</label><input id="pAge" type="number" min="2" max="110" placeholder="مثال: 29" /></div>
             <div class="full">
               <label class="field-lbl">النوع *</label>
