@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استمارة التقييم الغذائي والصحي — عيادة د. فرحة</title>
+  <title>استمارة التقييم الغذائي والصحي — د. فرحة للتغذية العلاجية</title>
+  <meta property="og:title" content="استمارة التقييم الغذائي والصحي — د. فرحة للتغذية العلاجية" />
+  <meta property="og:site_name" content="د. فرحة للتغذية العلاجية" />
+  <meta property="og:description" content="اضغط/ي على اختياراتك في استمارة التقييم الغذائي والصحي وأرسلها مباشرة لواتساب د. فرحة للتغذية العلاجية." />
+  <meta property="og:image" content="https://dr-farha.github.io/assessment/farha_logo.png" />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="./farha_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -92,11 +97,11 @@
   <div class="container">
     <div class="hero">
       <div>
-        <div style="font-size:12.5px; opacity:.9; margin-bottom:4px;">عيادة د. فرحة للتغذية العلاجية</div>
+        <div style="font-size:12.5px; opacity:.9; margin-bottom:4px;">د. فرحة للتغذية العلاجية</div>
         <h1 style="margin:0 0 6px; font-size:21px; font-weight:800;">استمارة التقييم الغذائي والصحي</h1>
         <div style="font-size:13px; opacity:.92;">اضغط/ي على اختياراتك بكل سهولة، وفي النهاية تُرسل الإجابات مباشرة لواتساب الدكتورة بضغطة واحدة.</div>
       </div>
-      <img src="./farha_logo.png" alt="عيادة د. فرحة" onerror="this.src='/static/farha_logo.png'" />
+      <img src="./farha_logo.png" alt="د. فرحة للتغذية العلاجية" onerror="this.src='/static/farha_logo.png'" />
     </div>
 
     <div id="wizardContainer">
@@ -563,7 +568,7 @@
       const condText = (m.conditions || []).map(c => condArMap[c] || c).join('، ') || 'لا يوجد';
       const labsStr = Object.entries((payload.labs && payload.labs.values) || {}).map(([k, v]) => `${k.toUpperCase()}=${v}`).join('، ');
       const lines = [
-        `*استمارة التقييم الغذائي والصحي — عيادة د. فرحة*`,
+        `*استمارة التقييم الغذائي والصحي — د. فرحة للتغذية العلاجية*`,
         ``,
         `*1) البيانات الشخصية:*`,
         `- الاسم: ${p.full_name}`,
