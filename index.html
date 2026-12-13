@@ -308,6 +308,7 @@
           <h2 class="sec-title"><span class="sec-num">13</span>الحالة الاجتماعية والميزانية الغذائية</h2>
           <label class="field-lbl">الميزانية المتاحة للطعام *</label>
           <div class="choice-list" style="margin-bottom:12px;">
+            <label class="choice-row"><input type="radio" name="seBudget" value="very_low" />منخفضة / بأقل التكاليف (أقصى توفير في الخامات وأكلات البيت البسيطة)</label>
             <label class="choice-row"><input type="radio" name="seBudget" value="low" />اقتصادية (الاعتماد على أكلات البيت الاقتصادية بدون مكسرات أو أفوكادو)</label>
             <label class="choice-row"><input type="radio" name="seBudget" value="medium" checked />متوسطة (متوازنة ومناسبة لميزانية البيت اليومية)</label>
             <label class="choice-row"><input type="radio" name="seBudget" value="high" />مرتفعة / مفتوحة (شاملة جميع الأصناف)</label>
@@ -557,7 +558,7 @@
       const dig = payload.digestive, dh = payload.dietary_history, r24 = payload.recall_24h, fp = payload.food_preferences;
       const ls = payload.lifestyle, hy = payload.hydration, se = payload.social_economic, sp = payload.special_conditions, fc = payload.followup_compliance;
       const goalMap = { weight_loss: 'خسارة الوزن', weight_gain: 'زيادة الوزن', maintenance: 'تثبيت الوزن', muscle_gain: 'زيادة الكتلة العضلية', general_health: 'تحسين الصحة العامة', therapeutic: 'تغذية علاجية' };
-      const budMap = { low: 'اقتصادية', medium: 'متوسطة', high: 'مرتفعة / مفتوحة' };
+      const budMap = { very_low: 'منخفضة / بأقل التكاليف (توفير خامات)', low: 'اقتصادية', medium: 'متوسطة', high: 'مرتفعة / مفتوحة' };
       const condArMap = {
         type2_diabetes: 'السكري', insulin_resistance: 'مقاومة الأنسولين', pcos: 'تكيس المبايض',
         hypothyroidism: 'الغدة الدرقية', hypertension: 'ارتفاع ضغط الدم', dyslipidemia: 'ارتفاع الكوليسترول',
