@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استمارة المتابعة الدورية — د. فرحة للتغذية العلاجية</title>
+  <link rel="icon" type="image/png" href="./farha_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #0F766E;
+      --brand-light: #14B8A6;
+      --brand-soft: #F0FDFA;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --danger: #DC2626;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px 12px 48px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #0F766E 0%, #0D9488 65%, #14B8A6 100%);
+      color: #fff; border-radius: 20px; padding: 20px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: 0 12px 30px rgba(15,118,110,0.22); margin-bottom: 16px;
+    }
+    .hero img {
+      width: 64px; height: 64px; object-fit: contain; background: #fff;
+      border-radius: 16px; padding: 6px; flex-shrink: 0;
+    }
+    .step-card { background: var(--card); border-radius: 18px; padding: 20px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(15,23,42,0.05); margin-bottom: 14px; }
+    .sec-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 15.5px; font-weight: 800; color: var(--brand); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .sec-num { background: var(--brand-soft); color: var(--brand); border: 1px solid #99F6E4; width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .full { grid-column: 1 / -1; }
+    label.field-lbl { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #334155; }
+    input[type="text"], input[type="number"], input[type="tel"], textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 13.5px; background: #fff; color: var(--text); outline: none; transition: border-color .2s;
+    }
+    input:focus, textarea:focus { border-color: var(--brand-light); box-shadow: 0 0 0 3px rgba(20,184,166,0.14); }
+    .choice-list { display: flex; flex-direction: column; gap: 8px; }
+    .choice-list.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .choice-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      border: 1.5px solid var(--border); border-radius: 12px; background: #F8FAFC;
+      font-size: 13px; font-weight: 700; cursor: pointer; user-select: none;
+      transition: all .15s ease; margin: 0;
+    }
+    .choice-row:hover { border-color: #99F6E4; background: #F0FDFA; }
+    .choice-row input { width: 18px; height: 18px; margin: 0; accent-color: var(--brand); flex-shrink: 0; cursor: pointer; }
+    .choice-row:has(input:checked) { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); box-shadow: 0 2px 8px rgba(15,118,110,0.1); }
+    .btn-wa {
+      width: 100%; padding: 14px 22px; border-radius: 14px; border: none; font-size: 15px; font-weight: 800; cursor: pointer;
+      background: linear-gradient(135deg, #16A34A, #15803D); color: #fff; box-shadow: 0 8px 22px rgba(22,163,74,0.28);
+    }
+    .err-msg { background: #FEF2F2; color: var(--danger); border: 1px solid #FECACA; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+    .hidden { display: none !important; }
+    @media (max-width: 640px) {
+      .grid, .grid-3, .choice-list.two-col { grid-template-columns: 1fr; }
+      .hero { flex-direction: column-reverse; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div>
+        <div style="font-size:12.5px; opacity:.9; margin-bottom:4px;">متابعة مع د. فرحة للتغذية العلاجية</div>
+        <h1 style="margin:0 0 6px; font-size:20px; font-weight:800;">استمارة المتابعة الدورية (كل أسبوعين)</h1>
+        <div style="font-size:13px; opacity:.92;">سجّل/ي وزنك الحالي واضغط/ي على اختياراتك خلال الأسبوعين الماضيين لتحديث خطتك الغذائية القادمة بدقة.</div>
+      </div>
+      <img src="./farha_logo.png" alt="د. فرحة" onerror="this.src='/static/farha_logo.png'" />
+    </div>
+
+    <div class="step-card">
+      <h2 class="sec-title"><span class="sec-num">1</span>الاسم والقياسات الحالية</h2>
+      <div class="grid">
+        <div><label class="field-lbl">الاسم الكامل *</label><input id="fName" type="text" placeholder="مثال: سارة محمود" /></div>
+        <div><label class="field-lbl">رقم الهاتف / الواتساب</label><input id="fPhone" type="tel" placeholder="مثال: 01012345678" /></div>
+      </div>
+      <div class="grid-3" style="margin-top:12px;">
+        <div><label class="field-lbl">الوزن الحالي (كجم) *</label><input id="fWeight" type="number" step="0.1" placeholder="مثال: 78.5" /></div>
+        <div><label class="field-lbl">محيط الخصر (سم - اختياري)</label><input id="fWaist" type="number" step="0.1" placeholder="مثال: 86" /></div>
+        <div><label class="field-lbl">محيط الأرداف (سم - اختياري)</label><input id="fHip" type="number" step="0.1" placeholder="مثال: 102" /></div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <h2 class="sec-title"><span class="sec-num">2</span>مدى الالتزام والجوع والطاقة</h2>
+      <label class="field-lbl">تقييمك لمدى التزامك بالنظام خلال الأسبوعين الماضيين:</label>
+      <div class="choice-list two-col" style="margin-bottom:14px;">
+        <label class="choice-row"><input type="radio" name="fComp" value="10" checked />ممتاز (9–10 من 10)</label>
+        <label class="choice-row"><input type="radio" name="fComp" value="8" />جيد جداً (7–8 من 10)</label>
+        <label class="choice-row"><input type="radio" name="fComp" value="6" />متوسط (5–6 من 10)</label>
+        <label class="choice-row"><input type="radio" name="fComp" value="4" />ضعيف / واجهت لخبطة (أقل من 5)</label>
+      </div>
+
+      <label class="field-lbl">مستوى الشبع والجوع مع النظام الحالي:</label>
+      <div class="choice-list two-col" style="margin-bottom:14px;">
+        <label class="choice-row"><input type="radio" name="fHunger" value="شبع ممتاز وبدون جوع" checked />شبع ممتاز وبدون جوع</label>
+        <label class="choice-row"><input type="radio" name="fHunger" value="جوع خفيف بالليل فقط" />جوع خفيف بالليل فقط</label>
+        <label class="choice-row"><input type="radio" name="fHunger" value="أشعر بجوع متكرر وأحتاج سناك إضافي" />أشعر بجوع متكرر وأحتاج سناك إضافي</label>
+        <label class="choice-row"><input type="radio" name="fHunger" value="الكميات كبيرة وأشبع بسرعة" />الكميات كبيرة وأشبع بسرعة</label>
+      </div>
+
+      <label class="field-lbl">مستوى النشاط والطاقة اليومية:</label>
+      <div class="choice-list two-col">
+        <label class="choice-row"><input type="radio" name="fEnergy" value="طاقة عالية ونشاط ممتاز" checked />طاقة عالية ونشاط ممتاز</label>
+        <label class="choice-row"><input type="radio" name="fEnergy" value="طاقة طبيعية ومستقرة" />طاقة طبيعية ومستقرة</label>
+        <label class="choice-row"><input type="radio" name="fEnergy" value="خمول أو إرهاق أحياناً" />خمول أو إرهاق أحياناً</label>
+        <label class="choice-row"><input type="radio" name="fEnergy" value="دوخة أو هبوط" />دوخة أو هبوط</label>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <h2 class="sec-title"><span class="sec-num">3</span>الهضم والماء والنوم والرياضة</h2>
+      <label class="field-lbl">حالة الجهاز الهضمي حالياً (يمكن اختيار أكثر من عرض):</label>
+      <div class="choice-list two-col" style="margin-bottom:14px;">
+        <label class="choice-row"><input type="checkbox" class="fDig" value="الهضم مريح وطبيعي" checked />الهضم مريح وطبيعي</label>
+        <label class="choice-row"><input type="checkbox" class="fDig" value="إمساك" />إمساك</label>
+        <label class="choice-row"><input type="checkbox" class="fDig" value="انتفاخ أو غازات" />انتفاخ أو غازات</label>
+        <label class="choice-row"><input type="checkbox" class="fDig" value="حموضة أو غثيان" />حموضة أو غثيان</label>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label class="field-lbl">متوسط شرب الماء يومياً:</label>
+          <div class="choice-list">
+            <label class="choice-row"><input type="radio" name="fWater" value="3" checked />2.5 – 3 لتر أو أكثر (ممتاز)</label>
+            <label class="choice-row"><input type="radio" name="fWater" value="1.8" />1.5 – 2 لتر (متوسط)</label>
+            <label class="choice-row"><input type="radio" name="fWater" value="1" />أقل من 1.5 لتر (قليل)</label>
+          </div>
+        </div>
+        <div>
+          <label class="field-lbl">النوم والنشاط البدني:</label>
+          <div class="choice-list">
+            <label class="choice-row"><input type="radio" name="fAct" value="نوم منتظم + مشي أو تمرين" checked />نوم منتظم + مشي أو تمرين</label>
+            <label class="choice-row"><input type="radio" name="fAct" value="نوم جيد بدون رياضة" />نوم جيد بدون رياضة</label>
+            <label class="choice-row"><input type="radio" name="fAct" value="سهر وقلة حركة" />سهر وقلة حركة</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <h2 class="sec-title"><span class="sec-num">4</span>طلباتك للنظام القادم والملاحظات</h2>
+      <div class="grid">
+        <div class="full">
+          <label class="field-lbl">أكلات ترغب/ين في إضافتها أو تغييرها في نظام الأسبوعين القادمين:</label>
+          <textarea id="fDiff" rows="2" placeholder="مثال: محتاج تغيير في الفطار، أو إضافة سناك مسائي، أو أي صعوبة واجهتك..."></textarea>
+        </div>
+        <div class="full">
+          <label class="field-lbl">أي تغيير في الأدوية أو التحاليل أو الجرعات (اختياري):</label>
+          <input id="fMed" type="text" placeholder="مثال: رفعت جرعة المونجارو، أو عملت تحليل جديد..." />
+        </div>
+      </div>
+    </div>
+
+    <div id="errBox" class="err-msg hidden"></div>
+    <button type="button" class="btn-wa" onclick="submitFollowupToWhatsApp()">إرسال المتابعة للدكتورة عبر واتساب</button>
+  </div>
+
+  <script>
+    (function prefillFromQuery() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('name')) document.getElementById('fName').value = p.get('name');
+      if (p.get('phone')) document.getElementById('fPhone').value = p.get('phone');
+    })();
+
+    function getRadio(name) {
+      const el = document.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : '';
+    }
+
+    function submitFollowupToWhatsApp() {
+      const err = document.getElementById('errBox');
+      err.classList.add('hidden');
+      const name = document.getElementById('fName').value.trim();
+      const phone = document.getElementById('fPhone').value.trim();
+      const weight = document.getElementById('fWeight').value.trim();
+      const waist = document.getElementById('fWaist').value.trim();
+      const hip = document.getElementById('fHip').value.trim();
+
+      if (!name || !weight) {
+        err.textContent = 'يرجى كتابة الاسم الكامل والوزن الحالي بالكيلوجرام قبل الإرسال.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const comp = getRadio('fComp') || '8';
+      const hunger = getRadio('fHunger');
+      const energy = getRadio('fEnergy');
+      const digs = [...document.querySelectorAll('.fDig:checked')].map(x => x.value).join('، ') || 'طبيعي';
+      const water = getRadio('fWater') || '2';
+      const act = getRadio('fAct');
+      const diff = document.getElementById('fDiff').value.trim();
+      const med = document.getElementById('fMed').value.trim();
+
+      const lines = [
+        '*متابعة دورية — د. فرحة للتغذية العلاجية*',
+        'الاسم: ' + name,
+      ];
+      if (phone) lines.push('الهاتف: ' + phone);
+      lines.push('الوزن الحالي: ' + weight + ' كجم');
+      if (waist) lines.push('محيط الخصر: ' + waist + ' سم');
+      if (hip) lines.push('محيط الأرداف: ' + hip + ' سم');
+      lines.push('الالتزام: ' + comp + '/10');
+      if (hunger) lines.push('الشبع والجوع: ' + hunger);
+      if (energy) lines.push('الطاقة والنشاط: ' + energy);
+      lines.push('الجهاز الهضمي: ' + digs);
+      lines.push('شرب الماء: ' + water + ' لتر');
+      if (act) lines.push('النوم والرياضة: ' + act);
+      if (diff) lines.push('الصعوبات وطلبات التعديل: ' + diff);
+      if (med) lines.push('تغيرات صحية أو دوائية: ' + med);
+
+      const urlParams = new URLSearchParams(window.location.search);
+      let docDigits = (urlParams.get('doc') || '01119874779').replace(/\D/g, '');
+      if (docDigits.startsWith('00')) docDigits = docDigits.slice(2);
+      if (docDigits.startsWith('01') && docDigits.length === 11) docDigits = '20' + docDigits.slice(1);
+
+      const waUrl = 'https://wa.me/' + docDigits + '?text=' + encodeURIComponent(lines.join('\n'));
+      window.location.href = waUrl;
+    }
+  </script>
+</body>
+</html>
