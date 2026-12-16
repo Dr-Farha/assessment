@@ -253,6 +253,29 @@
             <div><label class="field-lbl">الحلويات والأكل خارج المنزل</label><input id="dhSweets" type="text" placeholder="مثال: مرتين أسبوعياً" /></div>
             <div class="full"><label class="field-lbl">الحميات السابقة وأكبر الصعوبات</label><input id="dhDifficulties" type="text" placeholder="مثال: الجوع الليلي / ضيق الوقت" /></div>
           </div>
+          <label class="field-lbl" style="margin-top:12px;">درجة حبك أو شراهتك للحلويات والسكريات</label>
+          <div class="choice-list">
+            <label class="choice-row"><input type="radio" name="dhSweetCraving" value="لا يوجد / نادراً" checked onchange="toggleConditionalSections()" />لا يوجد / نادراً</label>
+            <label class="choice-row"><input type="radio" name="dhSweetCraving" value="متوسطة (2 - 3 مرات أسبوعياً)" onchange="toggleConditionalSections()" />متوسطة (2 - 3 مرات أسبوعياً)</label>
+            <label class="choice-row"><input type="radio" name="dhSweetCraving" value="شره عالي / إدمان حلويات يومياً" onchange="toggleConditionalSections()" />شره عالي / إدمان حلويات يومياً</label>
+          </div>
+          <label class="field-lbl" style="margin-top:12px;">هل تحب وجود حلويات محسوبة السعرات داخل نظامك الغذائي؟</label>
+          <div class="choice-list">
+            <label class="choice-row"><input type="radio" name="dhWantSweets" value="نعم، أحب وجود حلويات محسوبة ضمن الدايت" onchange="toggleConditionalSections()" />نعم، أحب وجود حلويات محسوبة ضمن الدايت</label>
+            <label class="choice-row"><input type="radio" name="dhWantSweets" value="حلويات صحية / شوكولاتة داكنة فقط" onchange="toggleConditionalSections()" />حلويات صحية / شوكولاتة داكنة فقط</label>
+            <label class="choice-row"><input type="radio" name="dhWantSweets" value="لا، أفضل النظام بدون حلويات" checked onchange="toggleConditionalSections()" />لا، أفضل النظام بدون حلويات</label>
+          </div>
+          <div id="condFavSweetsBox" class="cond-box hidden">
+            <label class="field-lbl">أكثر الحلويات اللي بتحبها أو بتضعف قدامها</label>
+            <div class="choice-list two-col" id="favSweetsChips">
+              <label class="choice-row"><input type="checkbox" value="شوكولاتة" />شوكولاتة</label>
+              <label class="choice-row"><input type="checkbox" value="كنافة وبسبوسة وحلويات شرقية" />كنافة وبسبوسة وحلويات شرقية</label>
+              <label class="choice-row"><input type="checkbox" value="قطايف وحلويات رمضان" />قطايف وحلويات رمضان</label>
+              <label class="choice-row"><input type="checkbox" value="أرز بلبن ومهلبية وأم علي" />أرز بلبن ومهلبية وأم علي</label>
+              <label class="choice-row"><input type="checkbox" value="كيك وبسكويت ومخبوزات حلوة" />كيك وبسكويت ومخبوزات حلوة</label>
+              <label class="choice-row"><input type="checkbox" value="آيس كريم" />آيس كريم</label>
+            </div>
+          </div>
         </div>
 
         <div class="step-card">
@@ -436,6 +459,8 @@
 
       const digChecked = [...document.querySelectorAll('#digChips input:checked')].map(i => i.value).filter(v => v !== 'لا أعاني من أعراض');
       document.getElementById('condDigBox').classList.toggle('hidden', digChecked.length === 0);
+      const showFav = radioVal('dhSweetCraving') !== 'لا يوجد / نادراً' || !radioVal('dhWantSweets').startsWith('لا');
+      document.getElementById('condFavSweetsBox').classList.toggle('hidden', !showFav);
     }
 
     function changeStep(delta) {
@@ -511,6 +536,9 @@
         dietary_history: {
           meals_count: document.getElementById('dhMeals').value.trim(),
           sweets: document.getElementById('dhSweets').value.trim(),
+          sweet_cravings: radioVal('dhSweetCraving'),
+          wants_sweets_in_diet: radioVal('dhWantSweets'),
+          favorite_sweets: [...document.querySelectorAll('#favSweetsChips input:checked')].map(i => i.value),
           difficulties: document.getElementById('dhDifficulties').value.trim(),
         },
         recall_24h: {
@@ -602,7 +630,10 @@
         `*5) الجهاز الهضمي والتغذية:*`,
         `- أعراض هضمية: ${(dig.symptoms || []).length ? dig.symptoms.join('، ') : 'لا يوجد'}${dig.details ? ' — ' + dig.details : ''}`,
         dh.meals_count ? `- عدد ومواعيد الوجبات: ${dh.meals_count}` : '',
-        dh.sweets ? `- الحلويات والأكل بالخارج: ${dh.sweets}` : '',
+        dh.sweets ? `- الأكل بالخارج: ${dh.sweets}` : '',
+        dh.sweet_cravings ? `- شراهة الحلويات: ${dh.sweet_cravings}` : '',
+        dh.wants_sweets_in_diet ? `- حلويات في الدايت: ${dh.wants_sweets_in_diet}` : '',
+        (dh.favorite_sweets || []).length ? `- الحلويات المفضلة: ${dh.favorite_sweets.join('، ')}` : '',
         dh.difficulties ? `- الصعوبات: ${dh.difficulties}` : '',
         r24.breakfast ? `- الإفطار: ${r24.breakfast}` : '',
         r24.lunch ? `- الغداء: ${r24.lunch}` : '',
